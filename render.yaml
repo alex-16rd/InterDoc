@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: intelligent-chat-backend
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: PORT
+        value: 8000
+      # Add these in Render dashboard:
+      # - key: DATABASE_URL
+      #   value: your-database-url
+      # - key: REDIS_URL
+      #   value: your-redis-url
+      # - key: JWT_SECRET_KEY
+      #   value: your-secret-key
+      # - key: SUPABASE_URL
+      #   value: your-supabase-url
+      # - key: SUPABASE_SERVICE_ROLE_KEY
+      #   value: your-service-role-key
+      # - key: OPENAI_API_KEY
+      #   value: your-openai-key
+    healthCheckPath: /health
+    autoDeploy: true
+    
+databases:
+  - name: intelligent-chat-db
+    plan: free
+    databaseName: intelligent_chat
+    user: chat_user
+    
+  - name: intelligent-chat-redis
+    plan: free
+    type: redis
